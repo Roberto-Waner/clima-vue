@@ -1,0 +1,47 @@
+import { ref } from 'vue';
+import axios from 'axios';
+
+export default function useCLima() {
+    const clima = ref({});
+
+  // const obtenerClima = (busqueda) => {
+  //     console.log('Obteniendo clima...', busqueda);
+  // }
+
+  // Simulando llamada a API (Otra forma de definir la función)
+  // const obtenerClima = ({ciudad, pais}) => {
+  //     console.log('Obteniendo clima...', ciudad);
+  //     console.log('Obteniendo clima...', pais);
+  // }
+
+  const obtenerClima = async ({ ciudad, pais }) => {
+    //Importar el Api Key
+    const key = import.meta.env.VITE_API_KEY;
+
+    try {
+        //Obtener la lat, lng
+        const url = `http://api.openweathermap.org/geo/1.0/direct?q=${ciudad},${pais}&limit=1&appid=${key}`;
+        const {data} = await axios(url);
+
+        // console.log(data[0])
+
+        //Destructuring
+        const {lat, lon} = data[0]
+        // console.log(lat)
+        // console.log(lon)
+
+        //Obtener el clima
+        const urlClima = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${key}`
+        const {data: resultado} = await axios(urlClima); //Destructuring
+        clima.value = resultado;
+    } catch (error) {
+        console.log(error);
+    }
+
+  };
+
+  return {
+    obtenerClima,
+    clima
+  };
+}
