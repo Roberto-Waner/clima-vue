@@ -14,4 +14,10 @@
         font-size: 1.8rem;
         padding: .5rem;
     }
+
+    @media (min-width: 640px) {
+        .alerta {
+            margin: 100px auto;
+        }
+    }
 </style>

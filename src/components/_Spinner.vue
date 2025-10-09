@@ -102,4 +102,12 @@
             transform: scale3D(0, 0, 1);
         }
     }
+
+    @media (min-width: 640px) {
+        .sk-cube-grid {
+            width: 60px;
+            height: 60px;
+            margin: 100px auto;
+        }
+    }
 </style>
